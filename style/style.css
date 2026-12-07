@@ -1,0 +1,586 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #161616;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#viewport {
+  position: absolute;
+  width: 100vw;
+  height: 56.25vw;
+  max-width: calc(100vh * 16 / 9);
+  max-height: 100vh;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  overflow: hidden;
+  background-color: #000;
+}
+
+#poster {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background-color: #000;
+  transform-origin: top left;
+  user-select: none;
+}
+
+#water,
+#scene,
+#stairs,
+#poster-copy,
+#exhibition-info {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+#water-inlet,
+.water-drain {
+  position: absolute;
+  display: none;
+  max-width: none;
+}
+
+#water-inlet {
+  left: 1378px;
+  top: 0;
+  width: 29px;
+  height: 0;
+}
+
+#water-drain-0 {
+  left: 1244px;
+  width: 80px;
+}
+
+#water-drain-1 {
+  left: 1369px;
+  width: 32px;
+}
+
+#water-drain-2 {
+  left: 1450px;
+  width: 70px;
+}
+
+#water-bowl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 478px;
+  clip-path: polygon(964.9px 18.0px, 985.9px 32.0px, 1001.3px 44.0px, 1031.4px 73.0px, 1043.2px 87.0px, 1061.0px 112.0px, 1079.1px 145.0px, 1102.6px 199.0px, 1112.0px 224.0px, 1120.3px 250.0px, 1126.5px 275.0px, 1131.7px 304.0px, 1137.0px 356.0px, 1144.6px 379.0px, 1151.6px 392.0px, 1162.4px 407.0px, 1180.4px 424.0px, 1196.3px 435.0px, 1229.2px 452.0px, 1240.4px 460.0px, 1532.6px 460.0px, 1543.8px 452.0px, 1576.7px 435.0px, 1592.6px 424.0px, 1610.6px 407.0px, 1621.4px 392.0px, 1628.4px 379.0px, 1636.0px 356.0px, 1641.3px 304.0px, 1646.5px 275.0px, 1652.7px 250.0px, 1661.0px 224.0px, 1670.4px 199.0px, 1693.9px 145.0px, 1712.0px 112.0px, 1729.8px 87.0px, 1741.6px 73.0px, 1771.7px 44.0px, 1787.1px 32.0px, 1808.1px 18.0px);
+}
+
+#water-pool {
+  position: absolute;
+  display: none;
+  left: 853px;
+  top: 460px;
+  width: 1066px;
+  height: 0;
+  overflow: hidden;
+}
+
+#water-surface {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+#water-body {
+  position: absolute;
+  left: 0;
+  top: 20%;
+  width: 100%;
+  height: 80%;
+  background-color: #5e5e5e;
+}
+
+#scene {
+  opacity: 0;
+}
+
+#scene.snapping {
+  transition: opacity 450ms ease-in-out;
+}
+
+.step {
+  position: absolute;
+  width: 214px;
+  max-width: none;
+  height: auto;
+  opacity: 0;
+}
+
+#step-0 {
+  left: 496px;
+  top: 691px;
+  animation-delay: 0ms;
+}
+
+#step-1 {
+  left: 602px;
+  top: 719px;
+  animation-delay: 160ms;
+}
+
+#step-2 {
+  left: 708px;
+  top: 747px;
+  animation-delay: 320ms;
+}
+
+#step-3 {
+  left: 814px;
+  top: 775px;
+  animation-delay: 480ms;
+}
+
+#step-4 {
+  left: 920px;
+  top: 803px;
+  animation-delay: 640ms;
+}
+
+#step-5 {
+  left: 1026px;
+  top: 831px;
+  animation-delay: 800ms;
+}
+
+#step-6 {
+  left: 1128px;
+  top: 761px;
+  animation-delay: 960ms;
+}
+
+#step-7 {
+  left: 1230px;
+  top: 691px;
+  animation-delay: 1120ms;
+}
+
+#step-8 {
+  left: 1132px;
+  top: 622px;
+  animation-delay: 1280ms;
+}
+
+#step-9 {
+  left: 1026px;
+  top: 553px;
+  animation-delay: 1440ms;
+}
+
+#step-10 {
+  left: 920px;
+  top: 582px;
+  animation-delay: 1600ms;
+}
+
+#step-11 {
+  left: 814px;
+  top: 610px;
+  animation-delay: 1760ms;
+}
+
+#step-12 {
+  left: 708px;
+  top: 638px;
+  animation-delay: 1920ms;
+}
+
+#step-13 {
+  left: 602px;
+  top: 666px;
+  animation-delay: 2080ms;
+}
+
+#stairs.building .step {
+  animation-name: place-step;
+  animation-duration: 350ms;
+  animation-timing-function: ease-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes place-step {
+  from {
+    opacity: 0;
+    transform: translate(-34px, -12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+#mouth-bridge {
+  position: absolute;
+  left: 391px;
+  top: 637px;
+  width: 214px;
+  height: 166px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+#mouth-bridge.visible {
+  opacity: 1;
+}
+
+#ball-track {
+  position: absolute;
+  left: 1100px;
+  top: 532px;
+  width: 86px;
+  height: 86px;
+}
+
+#ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 86px;
+  height: 86px;
+  opacity: 0;
+}
+
+#ball.falling {
+  opacity: 1;
+  animation-name: drop-ball;
+  animation-duration: 1100ms;
+  animation-timing-function: cubic-bezier(0.333333, 0, 0.666667, 0.333333);
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+#ball-track.rolling {
+  animation-name: roll-ball;
+  animation-duration: 12600ms;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+#ball.rolling {
+  opacity: 1;
+  animation-name: step-contact;
+  animation-duration: 900ms;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes drop-ball {
+  from {
+    transform: translate(0, -632px);
+  }
+  to {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes step-contact {
+  0% {
+    transform: translate(0, 0);
+    animation-timing-function: ease-out;
+  }
+  8% {
+    transform: translate(0, -4.4px);
+    animation-timing-function: ease-in;
+  }
+  16% {
+    transform: translate(0, -2.9px);
+    animation-timing-function: linear;
+  }
+  91.1111% {
+    transform: translate(0, -16.4px);
+    animation-timing-function: cubic-bezier(0.333333, 0, 0.666667, 0.333333);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+#right-face {
+  position: absolute;
+  top: -2px;
+  right: 0;
+  width: 399px;
+  height: 1099px;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+
+#left-person {
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 1252px;
+  height: 1099px;
+  pointer-events: none;
+  outline: none;
+}
+
+.face-hit {
+  position: absolute;
+  width: 1252px;
+  height: 1099px;
+  pointer-events: auto;
+  clip-path: polygon(0.0px 0.0px, 858.0px 0.0px, 876.0px 3.0px, 907.0px 12.0px, 933.0px 23.0px, 955.0px 35.0px, 976.0px 49.0px, 998.0px 67.0px, 1029.0px 100.0px, 1046.0px 124.0px, 1057.0px 143.0px, 1079.0px 191.0px, 1095.0px 232.0px, 1103.0px 257.0px, 1111.0px 291.0px, 1116.0px 325.0px, 1119.0px 363.0px, 1125.0px 382.0px, 1133.0px 399.0px, 1146.0px 418.0px, 1170.0px 441.0px, 1191.0px 455.0px, 1221.0px 470.0px, 1232.0px 478.0px, 1240.0px 486.0px, 1247.0px 496.0px, 1251.0px 506.0px, 1252.0px 513.0px, 1250.0px 525.0px, 1247.0px 531.0px, 1235.0px 544.0px, 1216.0px 555.0px, 1175.0px 569.0px, 1161.0px 580.0px, 1155.0px 592.0px, 1155.0px 599.0px, 1160.0px 609.0px, 1176.0px 626.0px, 1194.0px 642.0px, 1201.0px 653.0px, 1200.0px 658.0px, 1197.0px 663.0px, 1175.0px 681.0px, 1176.0px 686.0px, 1182.0px 691.0px, 1188.0px 703.0px, 1189.0px 716.0px, 1186.0px 724.0px, 1174.0px 736.0px, 1137.0px 756.0px, 1133.0px 767.0px, 1132.0px 777.0px, 1134.0px 788.0px, 1152.0px 821.0px, 1159.0px 840.0px, 1163.0px 857.0px, 1164.0px 885.0px, 1160.0px 901.0px, 1155.0px 911.0px, 1150.0px 918.0px, 1133.0px 934.0px, 1117.0px 944.0px, 1094.0px 954.0px, 1035.0px 969.0px, 953.0px 984.0px, 943.0px 987.0px, 931.0px 994.0px, 924.0px 1001.0px, 918.0px 1011.0px, 915.0px 1021.0px, 914.0px 1034.0px, 918.0px 1048.0px, 937.0px 1082.0px, 940.0px 1092.0px, 940.0px 1098.0px, 0.0px 1099.0px);
+}
+
+#left-hit {
+  top: 0;
+  left: 0;
+}
+
+#right-hit {
+  top: -2px;
+  right: -853px;
+  transform: scaleX(-1);
+}
+
+#left-person.snapping {
+  transition: left 450ms ease-in-out, top 450ms ease-in-out;
+}
+
+#left-person:focus-visible {
+  outline: 3px dotted #777;
+  outline-offset: -8px;
+}
+
+#face-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 854px;
+  height: 100%;
+  background-color: #fff;
+}
+
+.face-frame {
+  position: absolute;
+  left: 853px;
+  top: 0;
+  width: 399px;
+  height: 1099px;
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#face-0 {
+  opacity: 1;
+}
+
+#poster-copy {
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+#poster-copy div {
+  position: absolute;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+#exhibition-info div {
+  position: absolute;
+  left: 114px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+#venue {
+  top: 433px;
+  color: #424242;
+  font-size: 21px;
+}
+
+#exhibition {
+  top: 458px;
+  color: #c0c0c0;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+#city {
+  left: 114px;
+  top: 84px;
+  font-size: 30px;
+}
+
+#museum {
+  left: 108px;
+  top: 102px;
+  font-size: 120px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+#of {
+  left: 672px;
+  top: 139px;
+  font-size: 80px;
+  font-weight: 700;
+}
+
+#trick {
+  left: 700px;
+  top: 226px;
+  font-size: 120px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+#year {
+  left: 114px;
+  top: 369px;
+  font-size: 50px;
+}
+
+#date-rule {
+  left: 256px;
+  top: 392px;
+  width: 215px;
+  height: 2px;
+  background-color: #fff;
+}
+
+#date {
+  left: 490px;
+  top: 369px;
+  font-size: 50px;
+}
+
+@keyframes roll-ball {
+  0.00000% {
+    transform: translate(0.000px, 0.000px);
+  }
+  7.14286% {
+    transform: translate(106.000px, 69.000px);
+  }
+  13.42857% {
+    transform: translate(192.240px, 129.720px);
+  }
+  13.64286% {
+    transform: translate(194.805px, 131.790px);
+  }
+  13.85714% {
+    transform: translate(196.620px, 133.860px);
+  }
+  14.07143% {
+    transform: translate(197.685px, 135.930px);
+  }
+  14.28571% {
+    transform: translate(198.000px, 138.000px);
+  }
+  14.50000% {
+    transform: translate(197.565px, 140.070px);
+  }
+  14.71429% {
+    transform: translate(196.380px, 142.140px);
+  }
+  14.92857% {
+    transform: translate(194.445px, 144.210px);
+  }
+  15.14286% {
+    transform: translate(191.760px, 146.280px);
+  }
+  21.42857% {
+    transform: translate(102.000px, 207.000px);
+  }
+  27.71429% {
+    transform: translate(12.240px, 268.600px);
+  }
+  27.92857% {
+    transform: translate(9.173px, 270.516px);
+  }
+  28.14286% {
+    transform: translate(6.090px, 272.065px);
+  }
+  28.35714% {
+    transform: translate(2.993px, 273.246px);
+  }
+  28.57143% {
+    transform: translate(-0.120px, 274.060px);
+  }
+  28.78571% {
+    transform: translate(-3.247px, 274.506px);
+  }
+  29.00000% {
+    transform: translate(-6.390px, 274.585px);
+  }
+  29.21429% {
+    transform: translate(-9.547px, 274.296px);
+  }
+  29.42857% {
+    transform: translate(-12.720px, 273.640px);
+  }
+  35.71429% {
+    transform: translate(-106.000px, 249.000px);
+  }
+  42.85714% {
+    transform: translate(-212.000px, 221.000px);
+  }
+  50.00000% {
+    transform: translate(-318.000px, 193.000px);
+  }
+  57.14286% {
+    transform: translate(-424.000px, 165.000px);
+  }
+  63.42857% {
+    transform: translate(-517.280px, 140.360px);
+  }
+  63.64286% {
+    transform: translate(-520.062px, 139.520px);
+  }
+  63.85714% {
+    transform: translate(-522.050px, 138.680px);
+  }
+  64.07143% {
+    transform: translate(-523.242px, 137.840px);
+  }
+  64.28571% {
+    transform: translate(-523.640px, 137.000px);
+  }
+  64.50000% {
+    transform: translate(-523.243px, 136.160px);
+  }
+  64.71429% {
+    transform: translate(-522.050px, 135.320px);
+  }
+  64.92857% {
+    transform: translate(-520.062px, 134.480px);
+  }
+  65.14286% {
+    transform: translate(-517.280px, 133.640px);
+  }
+  71.42857% {
+    transform: translate(-424.000px, 109.000px);
+  }
+  78.57143% {
+    transform: translate(-318.000px, 81.000px);
+  }
+  85.71429% {
+    transform: translate(-212.000px, 53.000px);
+  }
+  92.85714% {
+    transform: translate(-106.000px, 25.000px);
+  }
+  100.00000% {
+    transform: translate(0.000px, 0.000px);
+  }
+}

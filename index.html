@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MUSEUM of TRICK · 착시미술 전시회</title>
+    <link rel="stylesheet" href="./style/reset.css" />
+    <link rel="stylesheet" href="./style/style.css" />
+    <script
+      src="https://code.jquery.com/jquery-4.0.0.min.js"
+      integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
+      crossorigin="anonymous"
+    ></script>
+    <script src="./js/script.js" defer></script>
+  </head>
+  <body>
+    <div id="viewport">
+      <div id="poster" data-phase="idle" data-water-state="empty" data-water-level="0">
+        <div id="water">
+          <img id="water-inlet" src="./assets/water/Rectangle 16.png" draggable="false" />
+          <img id="water-drain-0" class="water-drain" src="./assets/water/Rectangle 17.png" draggable="false" />
+          <img id="water-drain-1" class="water-drain" src="./assets/water/Rectangle 17.png" draggable="false" />
+          <img id="water-drain-2" class="water-drain" src="./assets/water/Rectangle 17.png" draggable="false" />
+          <div id="water-bowl">
+            <div id="water-pool">
+              <img id="water-surface" src="./assets/water/Vector 27.png" draggable="false" />
+              <div id="water-body"></div>
+            </div>
+          </div>
+        </div>
+        <div id="scene">
+          <img id="mouth-bridge" src="./assets/Bridge.png" draggable="false" />
+          <div id="stairs">
+            <img id="step-9" class="step" src="./assets/Group_05.png" draggable="false" />
+            <img id="step-10" class="step" src="./assets/Group_05.png" draggable="false" />
+            <img id="step-11" class="step" src="./assets/Group_05.png" draggable="false" />
+            <img id="step-12" class="step" src="./assets/Group_05.png" draggable="false" />
+            <img id="step-13" class="step" src="./assets/Group_05.png" draggable="false" />
+            <img id="step-8" class="step" src="./assets/Column_02.png" draggable="false" />
+            <img id="step-7" class="step" src="./assets/Column_02.png" draggable="false" />
+            <img id="step-6" class="step" src="./assets/Column_02.png" draggable="false" />
+            <img id="step-0" class="step" src="./assets/Column_01.png" draggable="false" />
+            <img id="step-1" class="step" src="./assets/Column_01.png" draggable="false" />
+            <img id="step-2" class="step" src="./assets/Column_01.png" draggable="false" />
+            <img id="step-3" class="step" src="./assets/Column_01.png" draggable="false" />
+            <img id="step-4" class="step" src="./assets/Column_01.png" draggable="false" />
+            <img id="step-5" class="step" src="./assets/Group_03.png" draggable="false" />
+          </div>
+          <div id="ball-track">
+            <img id="ball" src="./assets/Ball.png" draggable="false" />
+          </div>
+        </div>
+        <img id="right-face" src="./assets/Face_01.png" draggable="false" />
+        <div id="right-hit" class="face-hit"></div>
+        <div id="left-person" tabindex="0" role="button" aria-label="왼쪽 얼굴을 좌우로 끌어 계단을 펼치거나 닫으세요. 방향키로도 조작할 수 있습니다." aria-expanded="false">
+          <div id="face-fill"></div>
+          <img id="face-0" class="face-frame" src="./assets/Face_01.png" draggable="false" />
+          <img id="face-1" class="face-frame" src="./assets/Face_04.png" draggable="false" />
+          <img id="face-2" class="face-frame" src="./assets/Face_03.png" draggable="false" />
+          <img id="face-3" class="face-frame" src="./assets/Face_02.png" draggable="false" />
+          <div id="left-hit" class="face-hit"></div>
+        </div>
+        <div id="poster-copy">
+          <div id="city">SEOUL</div>
+          <div id="museum">MUSEUM</div>
+          <div id="of">of</div>
+          <div id="trick">TRICK</div>
+          <div id="year">2033</div>
+          <div id="date-rule"></div>
+          <div id="date">01 - APRIL</div>
+        </div>
+        <div id="exhibition-info">
+          <div id="venue">서울 서교프라자 B2 트릭아이 뮤지엄</div>
+          <div id="exhibition">EXHIBITION</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
